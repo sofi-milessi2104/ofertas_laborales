@@ -2,7 +2,7 @@
 // Este script obtiene los llamados desde la API y los muestra dinámicamente en el HTML
 
 document.addEventListener('DOMContentLoaded', function() {
-    fetch('./api/routes/llamados.php')
+    fetch('./backend/routes/api.php')
         .then(response => response.json())
         .then(data => {
             const jobsGrid = document.getElementById('container');
@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 // Obtener la primera letra del título
                 const letra = llamado.titulo.charAt(0).toUpperCase();
                 // Card dinámico
-                const card = document.createElement('div');
+                const card = document.createElement('container');
                 card.className = 'job-card bg-white rounded-lg shadow-sm border border-gray-200 p-6 hover:shadow-md cursor-pointer';
                 card.innerHTML = `
                     <div class="flex items-start justify-between mb-4">
